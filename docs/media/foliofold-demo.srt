@@ -1,0 +1,163 @@
+1
+00:00:00,120 --> 00:00:01,927
+One sheet of A4 paper.
+
+2
+00:00:01,927 --> 00:00:03,488
+Eight folded pages.
+
+3
+00:00:03,488 --> 00:00:04,556
+Zero staples.
+
+4
+00:00:04,556 --> 00:00:06,938
+Until you actually print it —
+
+5
+00:00:06,938 --> 00:00:13,099
+and half your pages end up upside down, or sliced right through the margin.
+
+6
+00:00:13,099 --> 00:00:19,670
+For the AWS Amplify your Ideas Competition, I built FolioFold: a free imposition
+
+7
+00:00:19,670 --> 00:00:21,970
+studio on AWS Amplify Gen 3.
+
+8
+00:00:22,490 --> 00:00:25,680
+Open the live app and there is no login wall —
+
+9
+00:00:25,680 --> 00:00:28,661
+you land straight on a warm drafting table.
+
+10
+00:00:28,661 --> 00:00:34,902
+Start flat at zero percent and notice the top row sits rotated one hundred eighty degrees.
+
+11
+00:00:34,902 --> 00:00:40,380
+Scrub forward and watch the geometry unfold in real time: the horizontal crease
+
+12
+00:00:40,380 --> 00:00:46,066
+flips those panels upright, the center slit opens, and one sheet collapses tightly
+
+13
+00:00:46,066 --> 00:00:47,800
+into a pocket-ready zine.
+
+14
+00:00:48,300 --> 00:00:53,282
+Switch to Flat Press Sheet for the exact layout ready for any printer —
+
+15
+00:00:53,282 --> 00:00:59,947
+registration crosshairs, fold dashes, the red scissors slit, and dedicated metadata strips with
+
+16
+00:00:59,947 --> 00:01:01,771
+zero overlap over artwork.
+
+17
+00:01:01,771 --> 00:01:07,524
+Click any page and FolioFold prints the plain-English mathematical proof of why it
+
+18
+00:01:07,524 --> 00:01:09,910
+sits at that exact slot and angle.
+
+19
+00:01:10,410 --> 00:01:13,507
+Now open a twelve-page saddle-stitch booklet.
+
+20
+00:01:13,507 --> 00:01:19,081
+Three nested sheets stack physical thickness, pushing the center spread outward —
+
+21
+00:01:19,081 --> 00:01:23,141
+that's shingling creep, calculated from real paper caliper.
+
+22
+00:01:23,141 --> 00:01:27,752
+And makers printing on a risograph can separate Master A, Master B,
+
+23
+00:01:27,752 --> 00:01:31,950
+or overprint misregistration before burning a single stencil.
+
+24
+00:01:32,450 --> 00:01:35,762
+Here is the safety net that saves real paper.
+
+25
+00:01:35,762 --> 00:01:41,724
+Set saddle-stitch to ten pages and the preflight gate blocks export immediately —
+
+26
+00:01:41,724 --> 00:01:45,846
+the button visibly locks instead of ruining a print run.
+
+27
+00:01:45,846 --> 00:01:52,985
+Hit Auto-Fix, export unlocks, and pdf-lib generates a millimeter-accurate duplex PDF right inside
+
+28
+00:01:52,985 --> 00:01:56,150
+the browser, with zero server compute cost.
+
+29
+00:01:56,650 --> 00:02:00,299
+The Proof and Cost ledger shows every invariant at a glance:
+
+30
+00:02:00,299 --> 00:02:06,075
+the creep cross-section diagram, drum ink coverage bars, an itemized hundred-copy run estimate,
+
+31
+00:02:06,075 --> 00:02:10,940
+and the complete sheet bijection table checking left plus right equals thirteen.
+
+32
+00:02:11,450 --> 00:02:16,919
+Under the hood, FolioFold runs for zero dollars a month on Amplify Gen
+
+33
+00:02:16,919 --> 00:02:18,170
+3's Basic plan —
+
+34
+00:02:18,170 --> 00:02:23,092
+Next.js SSR, Better Auth, PostgREST, and Serverless PostgreSQL.
+
+35
+00:02:23,092 --> 00:02:30,984
+Private drafts are isolated inside Postgres Row-Level Security using auth.uid(), and publishing locks
+
+36
+00:02:30,984 --> 00:02:35,203
+an immutable snapshot hash even the owner cannot edit.
+
+37
+00:02:35,203 --> 00:02:41,610
+We verified ten out of ten live RLS checks directly against the deployed database.
+
+38
+00:02:42,120 --> 00:02:46,817
+Design on the drafting table, verify the math, and print something you can
+
+39
+00:02:46,817 --> 00:02:48,023
+hold in your hands.
+
+40
+00:02:48,023 --> 00:02:51,450
+Try FolioFold live right now at foliofold.amplify.app.
+
+41
+00:02:51,450 --> 00:02:52,910
+Thank you for watching.

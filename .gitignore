@@ -25,5 +25,8 @@ Thumbs.db
 coverage/
 test-results/
 playwright-report/
+docs/media/_work/
+docs/media/_qa/
+docs/media/*.mp4
 
 /amplify.local.json

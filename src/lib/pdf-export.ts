@@ -14,8 +14,52 @@ function hexToRgbTuple(hex: string): [number, number, number] {
   return [r, g, b];
 }
 
+/**
+ * Converts arbitrary Unicode copy into safe WinAnsi (CP1252) text so pdf-lib's
+ * built-in Type1 fonts never throw `WinAnsi cannot encode "..."` on math glyphs,
+ * arrows, dashes, or user-pasted symbols/emoji.
+ */
+function toWinAnsi(input: string): string {
+  const mapped = input
+    .replace(/π/g, "pi")
+    .replace(/Π/g, "Pi")
+    .replace(/Δ/g, "Delta")
+    .replace(/µ/g, "u")
+    .replace(/μ/g, "u")
+    .replace(/→/g, "->")
+    .replace(/←/g, "<-")
+    .replace(/↔/g, "<->")
+    .replace(/−/g, "-")
+    .replace(/[–—]/g, "-")
+    .replace(/≤/g, "<=")
+    .replace(/≥/g, ">=")
+    .replace(/≈/g, "~")
+    .replace(/≠/g, "!=")
+    .replace(/×/g, "x")
+    .replace(/÷/g, "/")
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/…/g, "...")
+    .replace(/½/g, "1/2")
+    .replace(/¼/g, "1/4")
+    .replace(/¾/g, "3/4")
+    .replace(/·/g, " - ");
+
+  // Keep only printable ASCII + standard WinAnsi Latin-1 characters (0x20-0x7E, 0xA0-0xFF)
+  let out = "";
+  for (const ch of mapped) {
+    const code = ch.codePointAt(0) ?? 0;
+    if (ch === "\n" || ch === "\t") {
+      out += ch;
+    } else if ((code >= 0x20 && code <= 0x7e) || (code >= 0xa0 && code <= 0xff)) {
+      out += ch;
+    }
+  }
+  return out;
+}
+
 function wrapText(text: string, maxChars: number): string[] {
-  const paragraphs = text.split("\n");
+  const paragraphs = toWinAnsi(text).split("\n");
   const lines: string[] = [];
   for (const para of paragraphs) {
     const words = para.split(/\s+/).filter(Boolean);
@@ -56,9 +100,9 @@ export async function generateImposedPdf(
   }
 
   const doc = await PDFDocument.create();
-  doc.setTitle(`${spec.title} — FolioFold (${plate})`);
-  doc.setAuthor(spec.authorName);
-  doc.setSubject(`AWS Amplify Your Ideas · ${spec.binding} · hash ${result.impositionHash}`);
+  doc.setTitle(toWinAnsi(`${spec.title} - FolioFold (${plate})`));
+  doc.setAuthor(toWinAnsi(spec.authorName));
+  doc.setSubject(toWinAnsi(`AWS Amplify Your Ideas - ${spec.binding} - hash ${result.impositionHash}`));
   doc.setCreator("FolioFold Imposition Engine");
 
   const serif = await doc.embedFont(StandardFonts.TimesRomanBold);
@@ -161,13 +205,15 @@ export async function generateImposedPdf(
           : inkB ?? inkA ?? rgb(0.2, 0.2, 0.2);
 
     const drawTextRot = (
-      text: string,
+      rawText: string,
       localX: number, // relative to slot center
       localY: number,
       size: number,
       font: typeof serif,
       color: ReturnType<typeof rgb>,
     ) => {
+      const text = toWinAnsi(rawText);
+      if (!text) return;
       if (slot.rotationDeg === 180) {
         pdfPage.drawText(text, {
           x: cx - localX,
@@ -308,7 +354,9 @@ export async function generateImposedPdf(
             ? `MASTER B: ${spec.inkBName.toUpperCase()}`
             : "COMBINED PRESS PROOF";
       pdfPage.drawText(
-        `FOLIOFOLD · ${spec.title.toUpperCase()} · ${sheet.label.toUpperCase()} · ${side.name.toUpperCase()} · ${plateLabel} · CREEP ${sheet.sheetCreepMm.toFixed(2)}MM · HASH ${result.impositionHash}`,
+        toWinAnsi(
+          `FOLIOFOLD - ${spec.title.toUpperCase()} - ${sheet.label.toUpperCase()} - ${side.name.toUpperCase()} - ${plateLabel} - CREEP ${sheet.sheetCreepMm.toFixed(2)}MM - HASH ${result.impositionHash}`,
+        ),
         { x: 30, y: 6, size: 5.5, font: mono, color: markColor },
       );
     }

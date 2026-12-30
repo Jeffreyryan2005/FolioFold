@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeImposition } from "./imposition";
+import { generateImposedPdf } from "./pdf-export";
 import { SAMPLE_FOLIOS } from "./sample-folios";
 import type { FolioSpec } from "./types";
 
@@ -105,5 +106,24 @@ describe("FolioFold deterministic imposition engine", () => {
     const b = computeImposition(SAMPLE_FOLIOS[0]!);
     expect(a.impositionHash).toBe(b.impositionHash);
     expect(a.sheets[0]!.front[0]!.proofWhy).toContain("Quarter-fold 4×2 map");
+  });
+
+  it("exports valid press PDFs for all 3 sample folios and all ink plates (including π & Unicode)", async () => {
+    for (const folio of SAMPLE_FOLIOS) {
+      const imp = computeImposition(folio);
+      for (const plate of ["combined", "ink-a", "ink-b"] as const) {
+        const bytes = await generateImposedPdf(folio, imp, plate);
+        expect(bytes.byteLength).toBeGreaterThan(1500);
+        // PDF magic header "%PDF-"
+        expect(String.fromCharCode(...bytes.slice(0, 5))).toBe("%PDF-");
+      }
+    }
+
+    // Extra Unicode stress test (math symbols, arrows, emoji)
+    const wild = structuredClone(SAMPLE_FOLIOS[1]!);
+    wild.pages[0]!.headline = "π ≈ 3.14 → 🚀 © ½";
+    wild.pages[0]!.body = "Formula: Δ = (S − 1) × (π/2) × 450 µm ≤ 2.0 mm";
+    const wildBytes = await generateImposedPdf(wild, computeImposition(wild), "combined");
+    expect(wildBytes.byteLength).toBeGreaterThan(1500);
   });
 });

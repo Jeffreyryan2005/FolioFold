@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,31,&H00F1F8FB,&H00F1F8FB,&H22141719,&HCC141719,-1,0,0,0,100,100,0.4,0,3,10,0,2,180,180,38,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.12,0:00:01.93,Default,,0,0,0,,One sheet of A4 paper.
+Dialogue: 0,0:00:01.93,0:00:03.49,Default,,0,0,0,,Eight folded pages.
+Dialogue: 0,0:00:03.49,0:00:04.56,Default,,0,0,0,,Zero staples.
+Dialogue: 0,0:00:04.56,0:00:06.94,Default,,0,0,0,,Until you actually print it —
+Dialogue: 0,0:00:06.94,0:00:13.10,Default,,0,0,0,,and half your pages end up upside down, or sliced right through the margin.
+Dialogue: 0,0:00:13.10,0:00:19.67,Default,,0,0,0,,For the AWS Amplify your Ideas Competition, I built FolioFold: a free imposition
+Dialogue: 0,0:00:19.67,0:00:21.97,Default,,0,0,0,,studio on AWS Amplify Gen 3.
+Dialogue: 0,0:00:22.49,0:00:25.68,Default,,0,0,0,,Open the live app and there is no login wall —
+Dialogue: 0,0:00:25.68,0:00:28.66,Default,,0,0,0,,you land straight on a warm drafting table.
+Dialogue: 0,0:00:28.66,0:00:34.90,Default,,0,0,0,,Start flat at zero percent and notice the top row sits rotated one hundred eighty degrees.
+Dialogue: 0,0:00:34.90,0:00:40.38,Default,,0,0,0,,Scrub forward and watch the geometry unfold in real time: the horizontal crease
+Dialogue: 0,0:00:40.38,0:00:46.07,Default,,0,0,0,,flips those panels upright, the center slit opens, and one sheet collapses tightly
+Dialogue: 0,0:00:46.07,0:00:47.80,Default,,0,0,0,,into a pocket-ready zine.
+Dialogue: 0,0:00:48.30,0:00:53.28,Default,,0,0,0,,Switch to Flat Press Sheet for the exact layout ready for any printer —
+Dialogue: 0,0:00:53.28,0:00:59.95,Default,,0,0,0,,registration crosshairs, fold dashes, the red scissors slit, and dedicated metadata strips with
+Dialogue: 0,0:00:59.95,0:01:01.77,Default,,0,0,0,,zero overlap over artwork.
+Dialogue: 0,0:01:01.77,0:01:07.52,Default,,0,0,0,,Click any page and FolioFold prints the plain-English mathematical proof of why it
+Dialogue: 0,0:01:07.52,0:01:09.91,Default,,0,0,0,,sits at that exact slot and angle.
+Dialogue: 0,0:01:10.41,0:01:13.51,Default,,0,0,0,,Now open a twelve-page saddle-stitch booklet.
+Dialogue: 0,0:01:13.51,0:01:19.08,Default,,0,0,0,,Three nested sheets stack physical thickness, pushing the center spread outward —
+Dialogue: 0,0:01:19.08,0:01:23.14,Default,,0,0,0,,that's shingling creep, calculated from real paper caliper.
+Dialogue: 0,0:01:23.14,0:01:27.75,Default,,0,0,0,,And makers printing on a risograph can separate Master A, Master B,
+Dialogue: 0,0:01:27.75,0:01:31.95,Default,,0,0,0,,or overprint misregistration before burning a single stencil.
+Dialogue: 0,0:01:32.45,0:01:35.76,Default,,0,0,0,,Here is the safety net that saves real paper.
+Dialogue: 0,0:01:35.76,0:01:41.72,Default,,0,0,0,,Set saddle-stitch to ten pages and the preflight gate blocks export immediately —
+Dialogue: 0,0:01:41.72,0:01:45.85,Default,,0,0,0,,the button visibly locks instead of ruining a print run.
+Dialogue: 0,0:01:45.85,0:01:52.99,Default,,0,0,0,,Hit Auto-Fix, export unlocks, and pdf-lib generates a millimeter-accurate duplex PDF right inside
+Dialogue: 0,0:01:52.99,0:01:56.15,Default,,0,0,0,,the browser, with zero server compute cost.
+Dialogue: 0,0:01:56.65,0:02:00.30,Default,,0,0,0,,The Proof and Cost ledger shows every invariant at a glance:
+Dialogue: 0,0:02:00.30,0:02:06.08,Default,,0,0,0,,the creep cross-section diagram, drum ink coverage bars, an itemized hundred-copy run estimate,
+Dialogue: 0,0:02:06.08,0:02:10.94,Default,,0,0,0,,and the complete sheet bijection table checking left plus right equals thirteen.
+Dialogue: 0,0:02:11.45,0:02:16.92,Default,,0,0,0,,Under the hood, FolioFold runs for zero dollars a month on Amplify Gen
+Dialogue: 0,0:02:16.92,0:02:18.17,Default,,0,0,0,,3's Basic plan —
+Dialogue: 0,0:02:18.17,0:02:23.09,Default,,0,0,0,,Next.js SSR, Better Auth, PostgREST, and Serverless PostgreSQL.
+Dialogue: 0,0:02:23.09,0:02:30.98,Default,,0,0,0,,Private drafts are isolated inside Postgres Row-Level Security using auth.uid(), and publishing locks
+Dialogue: 0,0:02:30.98,0:02:35.20,Default,,0,0,0,,an immutable snapshot hash even the owner cannot edit.
+Dialogue: 0,0:02:35.20,0:02:41.61,Default,,0,0,0,,We verified ten out of ten live RLS checks directly against the deployed database.
+Dialogue: 0,0:02:42.12,0:02:46.82,Default,,0,0,0,,Design on the drafting table, verify the math, and print something you can
+Dialogue: 0,0:02:46.82,0:02:48.02,Default,,0,0,0,,hold in your hands.
+Dialogue: 0,0:02:48.02,0:02:51.45,Default,,0,0,0,,Try FolioFold live right now at foliofold.amplify.app.
+Dialogue: 0,0:02:51.45,0:02:52.91,Default,,0,0,0,,Thank you for watching.
