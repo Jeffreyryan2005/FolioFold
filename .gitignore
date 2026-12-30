@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Amplify Gen 3 & secrets
+.secrets/
+.amplify/
+amplify.local.json
+.env
+.env*.local
+!.env.example
+
+# Misc
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+coverage/
+test-results/
+playwright-report/
+
+/amplify.local.json
