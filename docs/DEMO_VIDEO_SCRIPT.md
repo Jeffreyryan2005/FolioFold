@@ -21,7 +21,7 @@ FolioFold turns any 8-page pocket zine, 12-page saddle-stitch booklet, or 8-pane
 
 Live app: https://foliofold.amplify.app
 GitHub (MIT): https://github.com/Jeffreyryan2005/FolioFold
-Builder Center Article: <ARTICLE_URL>
+Builder Center Article: https://builder.aws.com/content/3OEiNGbzwzIXwTISmzLunPcF8Ls/i-printed-my-own-zines-wrong-too-many-times-so-i-built-foliofold-on-aws-amplify-gen-3
 Category: Personal Expression (#personal-expression)
 ```
 

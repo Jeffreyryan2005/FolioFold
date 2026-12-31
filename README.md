@@ -7,8 +7,8 @@ Built for the **AWS Amplify your Ideas Competition** (`#personal-expression`).
 | Resource | Link |
 | :--- | :--- |
 | **Live App (AWS Amplify Gen 3)** | https://foliofold.amplify.app |
-| **Demo Video (< 3 min)** | `<YOUTUBE_URL_PENDING>` |
-| **Builder Center Article** | `<ARTICLE_URL_PENDING>` |
+| **Demo Video (< 3 min)** | https://youtu.be/Gc0cJcc221Y |
+| **Builder Center Article** | https://builder.aws.com/content/3OEiNGbzwzIXwTISmzLunPcF8Ls/i-printed-my-own-zines-wrong-too-many-times-so-i-built-foliofold-on-aws-amplify-gen-3 |
 | **Agent Toolkit Skill Proof** | [docs/proof/agent-toolkit-amplify-skill.jpg](docs/proof/agent-toolkit-amplify-skill.jpg) |
 | **License** | [MIT License](LICENSE) |
 

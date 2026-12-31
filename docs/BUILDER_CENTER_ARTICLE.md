@@ -3,7 +3,7 @@
 **Category:** Personal Expression (`#personal-expression`)
 **Live App:** https://foliofold.amplify.app
 **Source Code (MIT):** https://github.com/Jeffreyryan2005/FolioFold
-**Demo Video (< 3 min):** `<YOUTUBE_URL>`
+**Demo Video (< 3 min):** https://youtu.be/Gc0cJcc221Y
 
 ---
 
